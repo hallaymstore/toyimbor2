@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - ToyimBor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="container">
+    <nav class="glass-panel" style="margin-top: 2rem; padding: 1rem 2rem; border-radius: 100px;">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-light)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span>ToyimBor</span>
+      </a>
+      <div class="nav-links">
+        <a href="services.html">Xizmatlar</a>
+        <div id="user-menu" style="display: flex; align-items: center; gap: 15px;">
+           <a href="profile.html" id="nav-user-name" style="color: var(--teal-light)">Profil</a>
+           <a href="#" onclick="logout(); return false;">Chiqish</a>
+        </div>
+      </div>
+    </nav>
+
+    <div style="margin-top: 3rem;">
+        <div class="glass-panel" style="padding: 2rem;">
+            <h2>Mening Boshqaruv Panelim</h2>
+            <p style="color: var(--text-muted);">Sizning rolingiz: <span id="userRole" style="color: var(--teal-main); text-transform: uppercase;"></span></p>
+            
+            <a href="profile.html" class="btn btn-outline mt-4">Profilni Tahrirlash</a>
+            
+            <div id="ownerSection" class="d-none mt-4" style="border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+                <h3>Yangi xizmat qo'shish</h3>
+                <form id="addServiceForm" style="margin-top: 1rem; max-width: 600px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Xizmat Tipi</label>
+                            <select id="type" required>
+                                <option value="restaurant">Restorant</option>
+                                <option value="wedding_hall">To'yxona</option>
+                                <option value="photographer">Fotograf</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Xizmat Nomi</label>
+                            <input type="text" id="name" required>
+                        </div>
+                    </div>
+                    <div class="form-group mt-2">
+                        <label>Manzil</label>
+                        <input type="text" id="location">
+                    </div>
+                    <div class="form-group mt-2">
+                        <label>Bir kunlik narxi (UZS)</label>
+                        <input type="number" id="price">
+                    </div>
+                    <div class="form-group mt-2">
+                        <label>Batafsil ma'lumot</label>
+                        <input type="text" id="desc">
+                    </div>
+                    <div class="form-group mt-2">
+                        <label>Rasm (ixtiyoriy)</label>
+                        <input type="file" id="image" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn">Saqlash</button>
+                </form>
+            </div>
+
+            <div class="mt-4" style="border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+                <h3>Mening Bronlarim</h3>
+                <div id="bookingsList" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                    Yuklanmoqda...
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if(!state.token || !state.user) {
+        window.location.href = '/login.html';
+        return;
+      }
+      
+      if(state.user.role === 'admin') {
+          window.location.href = '/admin.html';
+          return;
+      }
+
+      document.getElementById('userRole').textContent = state.user.role;
+      
+      if(state.user.role === 'owner') {
+          document.getElementById('ownerSection').classList.remove('d-none');
+          
+          document.getElementById('addServiceForm').addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const btn = e.target.querySelector('button');
+              btn.disabled = true;
+              btn.textContent = "Kuting...";
+              
+              const formData = new FormData();
+              formData.append('type', document.getElementById('type').value);
+              formData.append('name', document.getElementById('name').value);
+              formData.append('location', document.getElementById('location').value);
+              formData.append('price', document.getElementById('price').value);
+              formData.append('description', document.getElementById('desc').value);
+              
+              const imgFile = document.getElementById('image').files[0];
+              if(imgFile) formData.append('image', imgFile);
+              
+              try {
+                  await apiRequest('/services', { method: 'POST', body: formData });
+                  alert("Xizmat qo'shildi!");
+                  e.target.reset();
+              } catch(err) {
+                  alert(err.message);
+              } finally {
+                  btn.disabled = false;
+                  btn.textContent = "Saqlash";
+              }
+          });
+      }
+      
+      // Load bookings
+      try {
+          const bookings = await apiRequest('/bookings');
+          const list = document.getElementById('bookingsList');
+          if(bookings.length === 0) {
+              list.innerHTML = "<p>Sizda hozircha bronlar yo'q.</p>";
+              return;
+          }
+          
+          list.innerHTML = bookings.map(b => `
+              <div class="glass-panel" style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2);">
+                  <div>
+                    <h4 style="color: var(--teal-light)">${b.service ? b.service.name : 'Xizmat o\'chirilgan'}</h4>
+                    <p style="font-size: 0.9em;">Sana: ${new Date(b.date).toLocaleDateString()}</p>
+                    ${state.user.role === 'owner' ? `<p style="font-size: 0.9em; color: var(--text-muted)">Mijoz: ${b.user ? b.user.name : 'Noma\'lum'}</p>` : ''}
+                  </div>
+                  <div>
+                    <span style="padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.8em; font-weight: bold; background: ${b.status === 'pending' ? 'var(--teal-main)' : b.status === 'confirmed' ? '#10b981' : '#f43f5e'}; color: white;">
+                        ${b.status.toUpperCase()}
+                    </span>
+                    ${state.user.role === 'owner' && b.status === 'pending' ? `
+                      <select onchange="updateBookingStatus('${b._id}', this.value)" style="background: transparent; color: white; border: 1px solid var(--teal-main); border-radius: 5px; padding: 0.2em; margin-left: 10px;">
+                          <option value="">O'zgartirish</option>
+                          <option value="confirmed">Tasdiqlash</option>
+                          <option value="cancelled">Bekor qilish</option>
+                      </select>
+                    ` : ''}
+                  </div>
+              </div>
+          `).join('');
+      } catch(err) {
+          document.getElementById('bookingsList').innerHTML = `<p style="color: red;">${err.message}</p>`;
+      }
+    });
+
+    async function updateBookingStatus(id, status) {
+        if(!status) return;
+        try {
+            await apiRequest(`/bookings/${id}/status`, {
+                method: 'PUT',
+                body: JSON.stringify({ status })
+            });
+            window.location.reload();
+        } catch(err) {
+            alert(err.message);
+        }
+    }
+  </script>
+</body>
+</html>

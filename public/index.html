@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToyimBor - To'ylarni Bron Qilish</title>
+  <meta name="description" content="Eng zo'r restorantlar, to'yxonalar va professional fotograflarni bir joydan toping va oson bron qiling.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="container">
+    <nav class="glass-panel" style="margin-top: 2rem; padding: 1rem 2rem; border-radius: 100px;">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-light)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span>ToyimBor</span>
+      </a>
+      <div class="nav-links">
+        <a href="services.html">Xizmatlar</a>
+        <div id="auth-links">
+          <a href="login.html">Kirish</a>
+          <a href="register.html" class="btn">Ro'yxatdan o'tish</a>
+        </div>
+        <div id="user-menu" class="d-none" style="display: flex; align-items: center; gap: 15px;">
+           <a href="dashboard.html" id="nav-user-name" style="color: var(--teal-light)">Profil</a>
+           <a href="#" onclick="logout(); return false;">Chiqish</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero perspective-container">
+      <div class="hero-text card-3d glass-panel" style="padding: 3rem; margin-top: 5rem;">
+        <div class="card-content-3d">
+          <h1>Orzuingizdagi To'yni <br/>Biz Bilan Boshlang</h1>
+          <p>Eng zo'r restorantlar, to'yxonalar va professional fotograflarni bir joydan toping va oson bron qiling.</p>
+          <div style="display:flex; gap: 1rem;">
+            <a href="services.html" class="btn">Xizmatlarni Ko'rish</a>
+            <a href="register.html" class="btn btn-outline">Hoziroq Qo'shiling</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

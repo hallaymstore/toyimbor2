@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xizmatlar - ToyimBor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="container">
+    <nav class="glass-panel" style="margin-top: 2rem; padding: 1rem 2rem; border-radius: 100px;">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-light)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span>ToyimBor</span>
+      </a>
+      <div class="nav-links">
+        <a href="services.html" style="color: var(--teal-light)">Xizmatlar</a>
+        <div id="auth-links">
+          <a href="login.html">Kirish</a>
+          <a href="register.html" class="btn">Ro'yxatdan o'tish</a>
+        </div>
+        <div id="user-menu" class="d-none" style="display: flex; align-items: center; gap: 15px;">
+           <a href="dashboard.html" id="nav-user-name" style="color: var(--teal-light)">Profil</a>
+           <a href="#" onclick="logout(); return false;">Chiqish</a>
+        </div>
+      </div>
+    </nav>
+
+    <div style="margin-top: 3rem;">
+      <div class="glass-panel" style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <h2>Barcha Xizmatlar</h2>
+        <div>
+          <select id="typeFilter" class="form-group" style="margin-bottom: 0; padding: 0.5rem 1rem; width: auto; background: rgba(0,0,0,0.5);">
+            <option value="">Barchasi</option>
+            <option value="restaurant">Restorantlar</option>
+            <option value="wedding_hall">To'yxonalar</option>
+            <option value="photographer">Fotograflar</option>
+          </select>
+        </div>
+      </div>
+      
+      <div id="services-container" class="services-grid">
+        <p>Loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadServices();
+      
+      document.getElementById('typeFilter').addEventListener('change', (e) => {
+        loadServices(e.target.value);
+      });
+    });
+
+    async function loadServices(type = '') {
+      const container = document.getElementById('services-container');
+      try {
+        let url = '/services';
+        if(type) url += `?type=${type}`;
+        
+        const services = await apiRequest(url);
+        
+        if (services.length === 0) {
+          container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 3rem;">Hech narsa topilmadi</p>`;
+          return;
+        }
+
+        container.innerHTML = services.map(s => `
+          <div class="service-card glass-panel card-3d">
+            <div class="card-content-3d">
+              <img src="${s.images && s.images[0] ? s.images[0] : 'https://via.placeholder.com/400x200?text=Rasm+Yo%27q'}" alt="${s.name}">
+              <h3>${s.name}</h3>
+              <p style="color: var(--teal-light); font-size: 0.8em; text-transform: uppercase;">${s.type.replace('_', ' ')}</p>
+              <p style="margin: 0.5rem 0;">${s.description || 'Ta\'rif kiritilmagan'}</p>
+              <p class="price">${formatCurrency(s.price || 0)}</p>
+              <p style="font-size: 0.9em; color: var(--text-muted);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> ${s.location || 'Manzil kiritilmagan'}</p>
+              <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: space-between;">
+                ${state.token ? `<button onclick="bookService('${s._id}')" class="btn btn-outline" style="width: 100%; padding: 0.5rem;">Bron Qilish</button>` : `<a href="login.html" class="btn btn-outline" style="width: 100%; text-align: center; padding: 0.5rem;">Kirish kerak</a>`}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch(err) {
+        container.innerHTML = `<p style="color: #f87171;">Xato: ${err.message}</p>`;
+      }
+    }
+
+    async function bookService(serviceId) {
+      if(!confirm("Haqiqatan ham bu xizmatni bron qilmoqchimisiz?")) return;
+      
+      const dateStr = prompt("Bron qilish sanasini kiriting (YYYY-MM-DD):");
+      if(!dateStr) return;
+      
+      try {
+        await apiRequest('/bookings', {
+          method: 'POST',
+          body: JSON.stringify({ serviceId, date: new Date(dateStr) })
+        });
+        alert('Muvaffaqiyatli bron qilindi! Dashboard orqali statusni kuzatishingiz mumkin.');
+      } catch(err) {
+        alert('Xatolik: ' + err.message);
+      }
+    }
+  </script>
+</body>
+</html>
