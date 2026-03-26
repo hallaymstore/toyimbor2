@@ -3,176 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - ToyimBor</title>
+  <title>Owner dashboard | ToyimBor Premium</title>
+  <meta name="description" content="To'yxona owneri uchun profil, postlar va booking arizalarini boshqarish paneli.">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <canvas id="bg-canvas"></canvas>
+<body data-page="dashboard">
+  <div class="page-shell">
+    <header id="site-header"></header>
 
-  <div class="container">
-    <nav class="glass-panel" style="margin-top: 2rem; padding: 1rem 2rem; border-radius: 100px;">
-      <a href="/" class="logo">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-light)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-        <span>ToyimBor</span>
-      </a>
-      <div class="nav-links">
-        <a href="services.html">Xizmatlar</a>
-        <div id="user-menu" style="display: flex; align-items: center; gap: 15px;">
-           <a href="profile.html" id="nav-user-name" style="color: var(--teal-light)">Profil</a>
-           <a href="#" onclick="logout(); return false;">Chiqish</a>
-        </div>
+    <main class="section dashboard-layout">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Owner dashboard</span>
+        <h1>To'yxona profili, postlar va bron arizalari</h1>
+        <p>
+          Bu yerda siz to'yxona profilingizni to'ldirasiz, public katalogdagi ko'rinishingizni sozlaysiz
+          va kelgan arizalarni tasdiqlaysiz yoki rad etasiz.
+        </p>
       </div>
-    </nav>
 
-    <div style="margin-top: 3rem;">
-        <div class="glass-panel" style="padding: 2rem;">
-            <h2>Mening Boshqaruv Panelim</h2>
-            <p style="color: var(--text-muted);">Sizning rolingiz: <span id="userRole" style="color: var(--teal-main); text-transform: uppercase;"></span></p>
-            
-            <a href="profile.html" class="btn btn-outline mt-4">Profilni Tahrirlash</a>
-            
-            <div id="ownerSection" class="d-none mt-4" style="border-top: 1px solid var(--glass-border); padding-top: 2rem;">
-                <h3>Yangi xizmat qo'shish</h3>
-                <form id="addServiceForm" style="margin-top: 1rem; max-width: 600px;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div class="form-group">
-                            <label>Xizmat Tipi</label>
-                            <select id="type" required>
-                                <option value="restaurant">Restorant</option>
-                                <option value="wedding_hall">To'yxona</option>
-                                <option value="photographer">Fotograf</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Xizmat Nomi</label>
-                            <input type="text" id="name" required>
-                        </div>
-                    </div>
-                    <div class="form-group mt-2">
-                        <label>Manzil</label>
-                        <input type="text" id="location">
-                    </div>
-                    <div class="form-group mt-2">
-                        <label>Bir kunlik narxi (UZS)</label>
-                        <input type="number" id="price">
-                    </div>
-                    <div class="form-group mt-2">
-                        <label>Batafsil ma'lumot</label>
-                        <input type="text" id="desc">
-                    </div>
-                    <div class="form-group mt-2">
-                        <label>Rasm (ixtiyoriy)</label>
-                        <input type="file" id="image" accept="image/*">
-                    </div>
-                    <button type="submit" class="btn">Saqlash</button>
-                </form>
+      <div id="ownerMetrics" class="stat-grid"></div>
+
+      <div class="dashboard-grid">
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">To'yxona profili</span>
+            <h2>Katalog uchun asosiy ma'lumotlar</h2>
+          </div>
+          <form id="hallForm" class="stack-form">
+            <div class="dual-grid">
+              <label class="field">
+                <span>Nomi</span>
+                <input id="hallName" type="text" required placeholder="Grand Teal Palace">
+              </label>
+              <label class="field">
+                <span>Qisqa tagline</span>
+                <input id="hallTagline" type="text" placeholder="Premium marosimlar uchun">
+              </label>
             </div>
 
-            <div class="mt-4" style="border-top: 1px solid var(--glass-border); padding-top: 2rem;">
-                <h3>Mening Bronlarim</h3>
-                <div id="bookingsList" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
-                    Yuklanmoqda...
-                </div>
+            <div class="dual-grid">
+              <label class="field">
+                <span>Joylashuv</span>
+                <input id="hallLocation" type="text" required placeholder="Toshkent shahar">
+              </label>
+              <label class="field">
+                <span>Tuman / hudud</span>
+                <input id="hallDistrict" type="text" placeholder="Yakkasaroy">
+              </label>
             </div>
-        </div>
-    </div>
+
+            <label class="field">
+              <span>To'liq manzil</span>
+              <input id="hallAddress" type="text" placeholder="Ko'cha, mo'ljal, lokatsiya">
+            </label>
+
+            <div class="triple-grid">
+              <label class="field">
+                <span>Narx (boshlanishi)</span>
+                <input id="hallPriceFrom" type="number" min="0" placeholder="12000000">
+              </label>
+              <label class="field">
+                <span>Sig'im</span>
+                <input id="hallCapacity" type="number" min="1" required placeholder="350">
+              </label>
+              <label class="field">
+                <span>Aloqa telefoni</span>
+                <input id="hallPhone" type="text" placeholder="+998 90 123 45 67">
+              </label>
+            </div>
+
+            <div class="dual-grid">
+              <label class="field">
+                <span>Telegram / username</span>
+                <input id="hallTelegram" type="text" placeholder="@grandtealpalace">
+              </label>
+              <label class="field">
+                <span>Cover image URL</span>
+                <input id="hallCoverImage" type="url" placeholder="https://...">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Gallery URL'lari</span>
+              <textarea id="hallGallery" rows="3" placeholder="https://... , https://..."></textarea>
+            </label>
+
+            <label class="field">
+              <span>Qulayliklar</span>
+              <textarea id="hallAmenities" rows="3" placeholder="VIP xona, avtoturargoh, jonli musiqa, dekor"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Batafsil ta'rif</span>
+              <textarea id="hallDescription" rows="5" placeholder="To'yxonangizning uslubi, afzalliklari va servis sifati haqida yozing"></textarea>
+            </label>
+
+            <label class="toggle">
+              <input id="hallPublished" type="checkbox">
+              <span>Public katalogda ko'rsatilsin</span>
+            </label>
+
+            <div id="hallFeedback" class="form-feedback hidden"></div>
+            <button class="btn btn-primary" type="submit">Profilni saqlash</button>
+          </form>
+        </section>
+
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Booking arizalari</span>
+            <h2>Kelgan so'rovlar</h2>
+          </div>
+          <div class="toolbar">
+            <label class="field compact-field">
+              <span>Status</span>
+              <select id="bookingStatusFilter">
+                <option value="">Barchasi</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="rejected">Rejected</option>
+                <option value="expired">Expired</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+          </div>
+          <div id="ownerBookings" class="card-list"></div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Post joylash</span>
+            <h2>Yangilik va aksiyalar</h2>
+          </div>
+          <form id="postForm" class="stack-form">
+            <input id="postId" type="hidden">
+            <label class="field">
+              <span>Sarlavha</span>
+              <input id="postTitle" type="text" placeholder="Yangi mavsum dekor paketi">
+            </label>
+            <label class="field">
+              <span>Qisqa matn</span>
+              <textarea id="postExcerpt" rows="2" placeholder="Katalog kartasida ko'rinadigan qisqa izoh"></textarea>
+            </label>
+            <label class="field">
+              <span>To'liq matn</span>
+              <textarea id="postContent" rows="5" placeholder="Postning to'liq mazmuni"></textarea>
+            </label>
+            <label class="field">
+              <span>Rasm URL</span>
+              <input id="postImageUrl" type="url" placeholder="https://...">
+            </label>
+            <div id="postFeedback" class="form-feedback hidden"></div>
+            <div class="toolbar">
+              <button class="btn btn-primary" type="submit">Postni saqlash</button>
+              <button id="postReset" class="btn btn-secondary" type="button">Formani tozalash</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Postlar</span>
+            <h2>Joylangan materiallar</h2>
+          </div>
+          <div id="ownerPosts" class="card-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="app.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      if(!state.token || !state.user) {
-        window.location.href = '/login.html';
-        return;
-      }
-      
-      if(state.user.role === 'admin') {
-          window.location.href = '/admin.html';
-          return;
-      }
-
-      document.getElementById('userRole').textContent = state.user.role;
-      
-      if(state.user.role === 'owner') {
-          document.getElementById('ownerSection').classList.remove('d-none');
-          
-          document.getElementById('addServiceForm').addEventListener('submit', async (e) => {
-              e.preventDefault();
-              const btn = e.target.querySelector('button');
-              btn.disabled = true;
-              btn.textContent = "Kuting...";
-              
-              const formData = new FormData();
-              formData.append('type', document.getElementById('type').value);
-              formData.append('name', document.getElementById('name').value);
-              formData.append('location', document.getElementById('location').value);
-              formData.append('price', document.getElementById('price').value);
-              formData.append('description', document.getElementById('desc').value);
-              
-              const imgFile = document.getElementById('image').files[0];
-              if(imgFile) formData.append('image', imgFile);
-              
-              try {
-                  await apiRequest('/services', { method: 'POST', body: formData });
-                  alert("Xizmat qo'shildi!");
-                  e.target.reset();
-              } catch(err) {
-                  alert(err.message);
-              } finally {
-                  btn.disabled = false;
-                  btn.textContent = "Saqlash";
-              }
-          });
-      }
-      
-      // Load bookings
-      try {
-          const bookings = await apiRequest('/bookings');
-          const list = document.getElementById('bookingsList');
-          if(bookings.length === 0) {
-              list.innerHTML = "<p>Sizda hozircha bronlar yo'q.</p>";
-              return;
-          }
-          
-          list.innerHTML = bookings.map(b => `
-              <div class="glass-panel" style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2);">
-                  <div>
-                    <h4 style="color: var(--teal-light)">${b.service ? b.service.name : 'Xizmat o\'chirilgan'}</h4>
-                    <p style="font-size: 0.9em;">Sana: ${new Date(b.date).toLocaleDateString()}</p>
-                    ${state.user.role === 'owner' ? `<p style="font-size: 0.9em; color: var(--text-muted)">Mijoz: ${b.user ? b.user.name : 'Noma\'lum'}</p>` : ''}
-                  </div>
-                  <div>
-                    <span style="padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.8em; font-weight: bold; background: ${b.status === 'pending' ? 'var(--teal-main)' : b.status === 'confirmed' ? '#10b981' : '#f43f5e'}; color: white;">
-                        ${b.status.toUpperCase()}
-                    </span>
-                    ${state.user.role === 'owner' && b.status === 'pending' ? `
-                      <select onchange="updateBookingStatus('${b._id}', this.value)" style="background: transparent; color: white; border: 1px solid var(--teal-main); border-radius: 5px; padding: 0.2em; margin-left: 10px;">
-                          <option value="">O'zgartirish</option>
-                          <option value="confirmed">Tasdiqlash</option>
-                          <option value="cancelled">Bekor qilish</option>
-                      </select>
-                    ` : ''}
-                  </div>
-              </div>
-          `).join('');
-      } catch(err) {
-          document.getElementById('bookingsList').innerHTML = `<p style="color: red;">${err.message}</p>`;
-      }
-    });
-
-    async function updateBookingStatus(id, status) {
-        if(!status) return;
-        try {
-            await apiRequest(`/bookings/${id}/status`, {
-                method: 'PUT',
-                body: JSON.stringify({ status })
-            });
-            window.location.reload();
-        } catch(err) {
-            alert(err.message);
-        }
-    }
-  </script>
 </body>
 </html>

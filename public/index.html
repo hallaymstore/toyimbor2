@@ -3,47 +3,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ToyimBor - To'ylarni Bron Qilish</title>
-  <meta name="description" content="Eng zo'r restorantlar, to'yxonalar va professional fotograflarni bir joydan toping va oson bron qiling.">
+  <title>ToyimBor Premium | To'yxona Bronlash Platformasi</title>
+  <meta
+    name="description"
+    content="Luxury teal uslubidagi ToyimBor platformasi orqali to'yxonalarni registratsiyasiz bron arizasi bilan band qiling, ownerlar esa admin yaratgan login orqali barcha jarayonni boshqaring."
+  >
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <canvas id="bg-canvas"></canvas>
+<body data-page="home">
+  <div class="page-shell">
+    <header id="site-header"></header>
 
-  <div class="container">
-    <nav class="glass-panel" style="margin-top: 2rem; padding: 1rem 2rem; border-radius: 100px;">
-      <a href="/" class="logo">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-light)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-        <span>ToyimBor</span>
-      </a>
-      <div class="nav-links">
-        <a href="services.html">Xizmatlar</a>
-        <div id="auth-links">
-          <a href="login.html">Kirish</a>
-          <a href="register.html" class="btn">Ro'yxatdan o'tish</a>
-        </div>
-        <div id="user-menu" class="d-none" style="display: flex; align-items: center; gap: 15px;">
-           <a href="dashboard.html" id="nav-user-name" style="color: var(--teal-light)">Profil</a>
-           <a href="#" onclick="logout(); return false;">Chiqish</a>
-        </div>
-      </div>
-    </nav>
-
-    <section class="hero perspective-container">
-      <div class="hero-text card-3d glass-panel" style="padding: 3rem; margin-top: 5rem;">
-        <div class="card-content-3d">
-          <h1>Orzuingizdagi To'yni <br/>Biz Bilan Boshlang</h1>
-          <p>Eng zo'r restorantlar, to'yxonalar va professional fotograflarni bir joydan toping va oson bron qiling.</p>
-          <div style="display:flex; gap: 1rem;">
-            <a href="services.html" class="btn">Xizmatlarni Ko'rish</a>
-            <a href="register.html" class="btn btn-outline">Hoziroq Qo'shiling</a>
+    <main>
+      <section class="section hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Luxury teal booking platform</span>
+          <h1>To'yxona bronlashni premium, sodda va registratsiyasiz qildik.</h1>
+          <p class="hero-text">
+            Mehmonlar akkaunt ochmaydi. Ular faqat bo'sh slotni tanlab ariza yuboradi, to'yxona egasi
+            tasdiqlagach bron avtomatik band bo'ladi. Bir kun ichida 3 ta to'y sloti bilan ishlaydigan
+            boshqaruv tizimi owner va admin uchun ham tayyor.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="services.html">To'yxonalarni ko'rish</a>
+            <a class="btn btn-secondary" href="login.html">Owner yoki admin kirishi</a>
+          </div>
+          <div class="hero-metrics">
+            <article class="mini-stat">
+              <strong>3 ta slot / kun</strong>
+              <span>Ertalab, kunduz va kechki bazm uchun alohida bandlik nazorati.</span>
+            </article>
+            <article class="mini-stat">
+              <strong>Registratsiyasiz ariza</strong>
+              <span>Mijoz uchun faqat ism, telefon va to'y ma'lumotlari yetarli.</span>
+            </article>
+            <article class="mini-stat">
+              <strong>Owner tasdig'i</strong>
+              <span>Slot owner qabul qilgach tasdiqlangan holatga o'tadi.</span>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+
+        <div class="hero-preview reveal">
+          <div class="hero-stack panel soft-glow">
+            <div class="hero-card">
+              <span class="tag">Booking oqimi</span>
+              <h2>Bo'sh slot, ariza, tasdiq, bandlik</h2>
+              <div class="slot-list">
+                <div class="slot-chip is-available">
+                  <strong>09:00 - 13:00</strong>
+                  <span>Bo'sh, ariza kutyapti</span>
+                </div>
+                <div class="slot-chip is-pending">
+                  <strong>14:00 - 18:00</strong>
+                  <span>2 ta ariza navbatda</span>
+                </div>
+                <div class="slot-chip is-booked">
+                  <strong>19:00 - 23:30</strong>
+                  <span>Tasdiqlangan va band</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card tinted-card">
+              <span class="tag">Owner panel</span>
+              <h3>Profil, postlar va arizalar bir joyda</h3>
+              <p>
+                Admin ownerga login va parol yaratib beradi. Owner kirgach o'z to'yxona profilini,
+                galereyasini, postlarini va barcha arizalarini to'liq boshqaradi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Platforma imkoniyatlari</span>
+          <h2>Real biznes jarayoniga moslangan model</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="panel feature-card reveal">
+            <h3>Mijoz uchun eng yengil oqim</h3>
+            <p>Akkaunt ochish yo'q, vaqt yo'qotish yo'q. To'yxona tanlanadi, slot ko'riladi, ariza yuboriladi.</p>
+          </article>
+          <article class="panel feature-card reveal">
+            <h3>Owner uchun to'liq kabinet</h3>
+            <p>Profilni to'ldirish, narx va sig'imni ko'rsatish, post joylash va bronlarni boshqarish imkoniyati mavjud.</p>
+          </article>
+          <article class="panel feature-card reveal">
+            <h3>Admin uchun nazorat</h3>
+            <p>Owner loginlarini yaratish, parollarni yangilash, arizalarni ko'rish va butun platforma holatini nazorat qilish mumkin.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split-layout">
+        <div class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Jarayon</span>
+            <h2>Bronlash qanday ishlaydi?</h2>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <strong>1. To'yxona tanlanadi</strong>
+              <p>Mijoz katalogdan mos to'yxonani topadi va profilini ko'radi.</p>
+            </article>
+            <article class="timeline-item">
+              <strong>2. 3 slotdan biri belgilanadi</strong>
+              <p>Har kun uchun ertalab, kunduz va kechki slot alohida ko'rsatiladi.</p>
+            </article>
+            <article class="timeline-item">
+              <strong>3. Ariza yuboriladi</strong>
+              <p>Ism, telefon, mehmonlar soni va izoh yetarli.</p>
+            </article>
+            <article class="timeline-item">
+              <strong>4. Owner tasdiqlaydi</strong>
+              <p>Tasdiqlangan slot darhol band bo'ladi va boshqa pending arizalar yopiladi.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Live summary</span>
+            <h2>Platformadagi holat</h2>
+          </div>
+          <div id="summaryStats" class="stat-grid">
+            <article class="metric-card skeleton"></article>
+            <article class="metric-card skeleton"></article>
+            <article class="metric-card skeleton"></article>
+            <article class="metric-card skeleton"></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Tanlangan to'yxonalar</span>
+          <h2>Platformadagi premium profil sahifalari</h2>
+        </div>
+        <div id="featuredHalls" class="hall-grid">
+          <article class="hall-card skeleton"></article>
+          <article class="hall-card skeleton"></article>
+          <article class="hall-card skeleton"></article>
+        </div>
+      </section>
+
+      <section class="section cta-band reveal">
+        <div>
+          <span class="eyebrow">Platforma tavsiyasi</span>
+          <h2>Foydalanuvchi uchun “ro'yxatdan o'tish”ni olib tashlash to'g'ri qaror.</h2>
+          <p>
+            Bu mahsulotda asosiy friction aynan login emas, tez javob va bo'sh slotni ko'rishdir.
+            Shuning uchun public qismni registratsiyasiz qoldirib, owner va admin qismiga professional kabinet berildi.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="services.html">Katalogni ochish</a>
+          <a class="btn btn-secondary" href="admin.html">Admin panelni ko'rish</a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

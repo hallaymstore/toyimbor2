@@ -3,65 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tizimga Kirish - ToyimBor</title>
+  <title>Owner / Admin kirishi | ToyimBor Premium</title>
+  <meta name="description" content="To'yxona ownerlari va admin uchun kirish sahifasi. Mijozlar uchun login kerak emas.">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <canvas id="bg-canvas"></canvas>
+<body data-page="login">
+  <div class="page-shell">
+    <header id="site-header"></header>
 
-  <div class="container perspective-container">
-    <div class="auth-container">
-      <div class="auth-box glass-panel card-3d">
-        <div class="card-content-3d">
-          <h2>Tizimga Kirish</h2>
-          <form id="loginForm">
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" required placeholder="nom@example.com">
+    <main class="auth-layout">
+      <section class="auth-grid">
+        <article class="panel auth-copy reveal">
+          <span class="eyebrow">Professional access</span>
+          <h1>Bu kirish faqat owner va admin uchun.</h1>
+          <p>
+            Mijozlar login qilmaydi. Ular to'yxona sahifasidagi ariza formasini to'ldiradi.
+            Owner loginlari admin tomonidan yaratiladi va shundan keyin to'liq kabinetga kirish mumkin bo'ladi.
+          </p>
+          <div class="info-stack">
+            <div class="slot-chip is-available">
+              <strong>Mehmonlar</strong>
+              <span>Registratsiyasiz ariza yuboradi</span>
             </div>
-            <div class="form-group">
-              <label for="password">Parol</label>
-              <input type="password" id="password" required placeholder="••••••••">
+            <div class="slot-chip is-pending">
+              <strong>Ownerlar</strong>
+              <span>Profil, post va booking arizalarini boshqaradi</span>
             </div>
-            <div id="loginError" style="color: #f87171; margin-bottom: 1rem; display: none;">Xato yuz berdi.</div>
-            <button type="submit" class="btn btn-block">Kirish</button>
+            <div class="slot-chip is-booked">
+              <strong>Admin</strong>
+              <span>Login/parol yaratadi va nazorat qiladi</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel auth-card reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Kirish</span>
+            <h2>Owner yoki admin akkaunti</h2>
+          </div>
+          <form id="loginForm" class="stack-form">
+            <label class="field">
+              <span>Email</span>
+              <input id="email" type="email" required placeholder="owner@toyimbor.uz">
+            </label>
+            <label class="field">
+              <span>Parol</span>
+              <input id="password" type="password" required placeholder="Parolingiz">
+            </label>
+            <div id="loginError" class="form-feedback error hidden"></div>
+            <button class="btn btn-primary" type="submit">Tizimga kirish</button>
           </form>
-          <p class="text-center mt-4">Akkauntingiz yo'qmi? <a href="register.html" style="color: var(--teal-light)">Ro'yxatdan o'tish</a></p>
-          <p class="text-center mt-2"><a href="index.html" style="color: var(--text-muted); font-size: 0.9em;">&larr; Bosh sahifaga qaytish</a></p>
-        </div>
-      </div>
-    </div>
+          <div class="support-note">
+            <p>Public mijozlar uchun alohida ro'yxatdan o'tish sahifasi yo'q.</p>
+            <a href="register.html">Nega registratsiya olib tashlanganini ko'rish</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="app.js"></script>
-  <script>
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById('loginError');
-      errEl.style.display = 'none';
-      
-      const email = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
-      
-      try {
-        const data = await apiRequest('/auth/login', {
-          method: 'POST',
-          body: JSON.stringify({ email, password })
-        });
-        
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
-        
-        // Redirect based on role
-        if(data.user.role === 'admin') window.location.href = '/admin.html';
-        else window.location.href = '/dashboard.html';
-        
-      } catch (err) {
-        errEl.textContent = err.message || 'Xato yuz berdi';
-        errEl.style.display = 'block';
-      }
-    });
-  </script>
 </body>
 </html>

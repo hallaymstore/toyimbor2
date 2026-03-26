@@ -3,82 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel - ToyimBor</title>
+  <title>Admin panel | ToyimBor Premium</title>
+  <meta name="description" content="Owner loginlari, parollar va booking jarayonlarini boshqarish uchun admin panel.">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <canvas id="bg-canvas"></canvas>
+<body data-page="admin">
+  <div class="page-shell">
+    <header id="site-header"></header>
 
-  <div class="container">
-    <nav class="glass-panel" style="margin-top: 2rem; padding: 1rem 2rem; border-radius: 100px;">
-      <a href="/" class="logo">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--teal-light)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-        <span>ToyimBor | Admin</span>
-      </a>
-      <div class="nav-links">
-        <div id="user-menu" style="display: flex; align-items: center; gap: 15px;">
-           <span style="color: var(--teal-light)">Admin Panel</span>
-           <a href="#" onclick="logout(); return false;">Chiqish</a>
-        </div>
+    <main class="section admin-layout">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Admin panel</span>
+        <h1>Owner akkauntlari va platforma nazorati</h1>
+        <p>
+          Siz ownerlar uchun login va parollar yaratishingiz, kerak bo'lsa qayta tiklashingiz,
+          pending arizalarni ko'rishingiz va platformadagi umumiy holatni nazorat qilishingiz mumkin.
+        </p>
       </div>
-    </nav>
 
-    <div style="margin-top: 4rem;">
-        <h2 style="text-align: center; margin-bottom: 2rem;">Tizim Statistikasi</h2>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;" id="statsContainer">
-            <div class="glass-panel card-3d" style="padding: 2rem; text-align: center;">
-                <div class="card-content-3d">
-                    <h3 style="color: var(--text-muted)">Foydalanuvchilar</h3>
-                    <p id="usersCount" style="font-size: 3rem; font-weight: 800; color: var(--teal-light)">-</p>
-                </div>
+      <div id="adminStats" class="stat-grid"></div>
+
+      <div class="dashboard-grid">
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Owner yaratish</span>
+            <h2>Yangi login va parol</h2>
+          </div>
+          <form id="ownerCreateForm" class="stack-form">
+            <label class="field">
+              <span>To'liq ism</span>
+              <input id="ownerName" type="text" required placeholder="Shahzod Akromov">
+            </label>
+            <div class="dual-grid">
+              <label class="field">
+                <span>Email</span>
+                <input id="ownerEmail" type="email" required placeholder="owner@toyimbor.uz">
+              </label>
+              <label class="field">
+                <span>Telefon</span>
+                <input id="ownerPhone" type="text" placeholder="+998 90 123 45 67">
+              </label>
             </div>
-            <div class="glass-panel card-3d" style="padding: 2rem; text-align: center;">
-                <div class="card-content-3d">
-                    <h3 style="color: var(--text-muted)">Xizmatlar</h3>
-                    <p id="servicesCount" style="font-size: 3rem; font-weight: 800; color: var(--teal-light)">-</p>
-                </div>
-            </div>
-            <div class="glass-panel card-3d" style="padding: 2rem; text-align: center;">
-                <div class="card-content-3d">
-                    <h3 style="color: var(--text-muted)">Bronlar</h3>
-                    <p id="bookingsCount" style="font-size: 3rem; font-weight: 800; color: var(--teal-light)">-</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="text-center mt-4">
-            <a href="services.html" class="btn btn-outline">Barcha Xizmatlarni Ko'rish</a>
-        </div>
-    </div>
+            <label class="field">
+              <span>Parol</span>
+              <input id="ownerPassword" type="text" placeholder="Bo'sh qoldirsangiz avtomatik yaratiladi">
+            </label>
+            <div id="ownerCreateFeedback" class="form-feedback hidden"></div>
+            <button class="btn btn-primary" type="submit">Owner akkauntini yaratish</button>
+          </form>
+          <div id="ownerCredentials" class="credential-box hidden"></div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Ownerlar ro'yxati</span>
+            <h2>Akkauntlar va profil holati</h2>
+          </div>
+          <div id="adminOwners" class="card-list"></div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Pending arizalar</span>
+            <h2>Tezkor nazorat</h2>
+          </div>
+          <div id="adminPendingBookings" class="card-list"></div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="section-heading compact">
+            <span class="eyebrow">Oxirgi harakatlar</span>
+            <h2>So'nggi bookinglar</h2>
+          </div>
+          <div id="adminRecentBookings" class="card-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="app.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      if(!state.token || !state.user || state.user.role !== 'admin') {
-        alert("Sizda ruxsat yo'q.");
-        window.location.href = '/login.html';
-        return;
-      }
-      
-      try {
-          const stats = await apiRequest('/stats');
-          document.getElementById('usersCount').textContent = stats.usersCount;
-          document.getElementById('servicesCount').textContent = stats.servicesCount;
-          document.getElementById('bookingsCount').textContent = stats.bookingsCount;
-      } catch(err) {
-          alert('Xatolik: ' + err.message);
-      }
-    });
-
-    // Override default logout for Admin Panel
-    window.logout = function() {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        window.location.href = '/login.html';
-    };
-  </script>
 </body>
 </html>
